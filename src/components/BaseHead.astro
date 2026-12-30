@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import type { ImageMetadata } from "astro";
-import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
 import FallbackImage from "../assets/blog-placeholder-3.jpg";
 import { SITE_TITLE } from "../consts";
 
@@ -24,26 +24,7 @@ const {
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<script is:inline>
-    function applyTheme() {
-        const savedTheme = localStorage.getItem("theme");
-        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-            .matches
-            ? "dark"
-            : "light";
-
-        document.documentElement.dataset.theme = savedTheme ?? systemTheme;
-    }
-
-    applyTheme();
-    document.addEventListener("astro:after-swap", applyTheme);
-    // Follow the OS theme live until the visitor picks one with the toggle.
-    window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", () => {
-            if (!localStorage.getItem("theme")) applyTheme();
-        });
-</script>
+<meta name="theme-color" content="#1b1c1f" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -55,12 +36,8 @@ const {
 />
 <meta name="generator" content={Astro.generator} />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
-/>
+<Font cssVariable="--font-geist" preload />
+<Font cssVariable="--font-geist-mono" />
 
 <link rel="canonical" href={canonicalURL} />
 
@@ -84,77 +61,3 @@ const {
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image.src, Astro.url)} />
-
-<script src="https://unpkg.com/lucide@latest"></script>
-<script is:inline>
-  window.addEventListener("DOMContentLoaded", () => {
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-  });
-</script>
-
-<ClientRouter />
-<script>
-    // Fade/slide sections in as they scroll into view, like the Framer template.
-    const REVEAL_SELECTOR = [
-        ".section .chip",
-        ".section-intro",
-        ".search-field",
-        ".timeline-body",
-        ".project-card",
-        ".post-row",
-        ".tool-card",
-        ".oss-card",
-    ].join(",");
-
-    let observer: IntersectionObserver | undefined;
-
-    const initReveal = () => {
-        observer?.disconnect();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
-        if (!targets.length) return;
-
-        targets.forEach((el) => el.setAttribute("data-reveal", ""));
-        document.documentElement.classList.add("reveal-ready");
-
-        observer = new IntersectionObserver(
-            (entries) => {
-                entries
-                    .filter((entry) => entry.isIntersecting)
-                    .forEach((entry, index) => {
-                        const el = entry.target as HTMLElement;
-                        el.style.setProperty("--reveal-delay", `${index * 90}ms`);
-                        el.classList.add("is-revealed");
-                        observer?.unobserve(el);
-                    });
-            },
-            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-        );
-
-        targets.forEach((el) => observer?.observe(el));
-    };
-
-    document.addEventListener("astro:page-load", initReveal);
-
-    // Same-page anchors (e.g. "/#about" while on "/") glide instead of jumping.
-    document.addEventListener(
-        "click",
-        (event) => {
-            if (!(event.target instanceof Element)) return;
-            const link = event.target.closest<HTMLAnchorElement>('a[href*="#"]');
-            if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
-
-            const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-            if (!target) return;
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-            history.pushState(history.state, "", link.hash);
-        },
-        { capture: true },
-    );
-</script>

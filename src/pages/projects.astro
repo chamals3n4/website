@@ -1,0 +1,98 @@
+---
+import { SITE_TITLE } from "../consts";
+import { OSS_PROJECTS } from "../data/profile";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title={`Projects | ${SITE_TITLE}`}
+	description="Open source projects Chamal Senarathna maintains: OpenATS and OpenSchool."
+>
+	<section>
+		<h1>Projects</h1>
+		<p>
+			I believe software should be open, useful, accessible, and create a
+			positive impact, and I work to build it that way.
+		</p>
+	</section>
+
+	<div class="projects">
+		{
+			OSS_PROJECTS.map((project) => (
+				<section>
+					<div class="row">
+						<h2>{project.name}</h2>
+						<span>{project.role}</span>
+					</div>
+					<p>{project.description}</p>
+					<ul class="stack" aria-label={`${project.name} tech stack`}>
+						{project.stack.map((item) => <li>{item}</li>)}
+					</ul>
+					<div class="links">
+						<a href={project.site}>
+							{new URL(project.site).hostname} <span class="arrow" aria-hidden="true">↗</span>
+						</a>
+						<a href={project.repo} aria-label={`${project.name} on GitHub`}>
+							GitHub <span class="arrow" aria-hidden="true">↗</span>
+						</a>
+					</div>
+				</section>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	.projects {
+		margin-top: 40px;
+	}
+	.projects section {
+		padding: 28px 0;
+		border-top: 1px solid var(--line);
+	}
+	.row {
+		justify-content: flex-start;
+		column-gap: 12px;
+		margin-bottom: 6px;
+	}
+	.projects p {
+		margin-bottom: 14px;
+	}
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 18px;
+		margin: 0 0 12px;
+		padding: 0;
+		list-style: none;
+		color: var(--stack);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 24px;
+	}
+	/* Padding gives a comfortable tap target without looking like a button. */
+	.links a {
+		padding: 6px 0;
+		text-decoration: none;
+	}
+	.links a:hover {
+		text-decoration: underline;
+	}
+	.arrow {
+		display: inline-block;
+		transition: transform 150ms ease;
+	}
+	.links a:hover .arrow {
+		transform: translate(2px, -2px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.arrow {
+			transition: none;
+		}
+	}
+</style>

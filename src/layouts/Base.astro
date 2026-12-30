@@ -1,0 +1,28 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+type Props = ComponentProps<typeof BaseHead> & {
+	/** JSON-LD objects to embed in the page head. */
+	schema?: object[];
+};
+
+const { schema = [], ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead {...head} />
+		{schema.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
+	</head>
+	<body>
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

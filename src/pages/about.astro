@@ -1,47 +1,70 @@
 ---
-import Layout from "../layouts/BlogPost.astro";
+import { SITE_TITLE } from "../consts";
+import { EDUCATION, EXPERIENCE } from "../data/profile";
+import Base from "../layouts/Base.astro";
+
+const groups = [
+	{ heading: "Experience", items: EXPERIENCE },
+	{ heading: "Education", items: EDUCATION },
+];
 ---
 
-<Layout
-  variant="about"
-  title="The long story"
-  description="The longer story of Chamal Senarathna."
-  pubDate={new Date("Oct 26 2026")}
-  updatedDate={new Date("Oct 26 2026")}
->
-  <p>
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo
-    integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis
-    egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing.
-  </p>
+<Base title={`About | ${SITE_TITLE}`} description="The longer story of Chamal Senarathna.">
+	<section>
+		<h1>About</h1>
+		<p>
+			My focus is on writing clean, functional code and continuously growing as
+			an engineer through hands-on work.
+		</p>
+		<p>
+			I believe technology, when built thoughtfully, has the power to make a
+			real difference, and that's the kind of work I want to keep doing.
+		</p>
+		<p>
+			This space is where I document that journey: the projects I build, the
+			ideas behind them, and the reflections that come from constantly learning
+			and improving.
+		</p>
+	</section>
 
-  <h2>Lorem ipsum</h2>
-  <p>
-    Morbi tristique senectus et netus. Id semper risus in hendrerit gravida
-    rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus
-    sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris
-    rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus
-    dolor.
-  </p>
+	{
+		groups.map(({ heading, items }) => (
+			<section class="group">
+				<h2>{heading}</h2>
+				<ul class="dashes">
+					{items.map(({ name, role, period, description }) => (
+						<li>
+							<div class="row">
+								<h3>{name}</h3>
+								<span>{role}, {period}</span>
+							</div>
+							{description && <p>{description}</p>}
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</Base>
 
-  <h2>Dolor sit amet</h2>
-  <p>
-    Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque.
-    Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac
-    felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit
-    amet. Eget magna fermentum iaculis eu non diam.
-  </p>
-  <p>
-    Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac
-    ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem
-    viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in.
-  </p>
-
-  <h2>Consectetur</h2>
-  <p>
-    Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus
-    imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu
-    cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum.
-  </p>
-</Layout>
+<style>
+	.group {
+		margin-top: 28px;
+		padding-top: 28px;
+		border-top: 1px solid var(--line);
+	}
+	h2 {
+		margin-bottom: 14px;
+		color: var(--stack);
+	}
+	h3 {
+		line-height: inherit;
+	}
+	.dashes p {
+		margin: 4px 0 0;
+	}
+	.row {
+		justify-content: flex-start;
+		column-gap: 12px;
+	}
+</style>
